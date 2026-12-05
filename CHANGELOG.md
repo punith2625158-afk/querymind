@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1 — Scoped hint revalidation
+- Preserve only verified plan identities after controlled segment updates; reset costs, answers and credits.
+- Add paired mutation benchmark and two invalidation tests (22 local tests total).
+
+
 ## 2.0 — QueryMind X
 - Credit-bounded online execution-plan tournament and bounded LRU cache.
 - Invalidation after writes and schema changes.

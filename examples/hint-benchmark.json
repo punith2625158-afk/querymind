@@ -1,0 +1,92 @@
+{
+  "records": [
+    {
+      "seed": 2301,
+      "profile": "unrelated",
+      "queries": 390,
+      "native": 2065166,
+      "v2": 1946185,
+      "hint": 1712528,
+      "hint_hits": 168
+    },
+    {
+      "seed": 2301,
+      "profile": "mixed",
+      "queries": 390,
+      "native": 2226782,
+      "v2": 2132376,
+      "hint": 1959086,
+      "hint_hits": 112
+    },
+    {
+      "seed": 2302,
+      "profile": "unrelated",
+      "queries": 390,
+      "native": 2505228,
+      "v2": 2431904,
+      "hint": 2013697,
+      "hint_hits": 154
+    },
+    {
+      "seed": 2302,
+      "profile": "mixed",
+      "queries": 390,
+      "native": 1639076,
+      "v2": 1573658,
+      "hint": 1559611,
+      "hint_hits": 70
+    },
+    {
+      "seed": 2303,
+      "profile": "unrelated",
+      "queries": 390,
+      "native": 2965092,
+      "v2": 2815948,
+      "hint": 2575103,
+      "hint_hits": 168
+    },
+    {
+      "seed": 2303,
+      "profile": "mixed",
+      "queries": 390,
+      "native": 2663980,
+      "v2": 2515210,
+      "hint": 2333019,
+      "hint_hits": 84
+    },
+    {
+      "seed": 2304,
+      "profile": "unrelated",
+      "queries": 390,
+      "native": 2164644,
+      "v2": 1949261,
+      "hint": 1839084,
+      "hint_hits": 168
+    },
+    {
+      "seed": 2304,
+      "profile": "mixed",
+      "queries": 390,
+      "native": 2582586,
+      "v2": 2394394,
+      "hint": 2162270,
+      "hint_hits": 112
+    }
+  ],
+  "summary": {
+    "unrelated": {
+      "queries": 1560,
+      "native": 9700130,
+      "v2": 9143298,
+      "hint": 8140412,
+      "hint_hits": 658
+    },
+    "mixed": {
+      "queries": 1560,
+      "native": 9112424,
+      "v2": 8615638,
+      "hint": 8013986,
+      "hint_hits": 378
+    }
+  }
+}
