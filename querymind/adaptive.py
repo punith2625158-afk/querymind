@@ -29,6 +29,8 @@ class AdaptiveSession:
         self.cache=OrderedDict();self.epoch=0;self.token=self._token()
 
     def _token(self):
+        if any(name not in ("main", "temp") or path for _,name,path in self.conn.execute("PRAGMA database_list")):
+            raise ValueError("attached or persistent database is unsupported")
         return self.conn.total_changes,self.conn.execute('PRAGMA schema_version').fetchone()[0]
 
     def invalidate(self):

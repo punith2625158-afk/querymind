@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from itertools import permutations
 import random
+import math
 import sqlite3
 import time
 
@@ -50,6 +51,12 @@ def sql_for(order, query, *, cap=None, native=False):
 
 def measure(conn, sql, params=(), *, budget=None, quantum=100):
     """Count SQLite VM instruction quanta; steps are rounded down by < quantum."""
+    if type(quantum) is not int or quantum < 1:
+        raise ValueError("quantum must be a positive integer")
+    if budget is not None:
+        if type(budget) is not int or budget < 1:
+            raise ValueError("budget must be a positive integer")
+        quantum = math.gcd(quantum, budget)  # never overshoot the hard VM budget
     steps=0
     def tick():
         nonlocal steps
