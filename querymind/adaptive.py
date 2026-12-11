@@ -50,6 +50,10 @@ class AdaptiveSession:
         # Try permutations that keep the native leading dimension first, then change it.
         return tuple(sorted((o for o in CANDIDATES if o!=order),key=lambda o:(o[0]!=order[0] if order else False,o)))
 
+    def _check_credit(self, entry):
+        if not 0 <= entry.trial_steps <= entry.observed_native_work*self.credit_percent//100:
+            raise RuntimeError('trial credit invariant violated')
+
     def execute(self,q:Query):
         if self.conn.in_transaction: raise RuntimeError('unexpected transaction')
         if self._token()!=self.token: self.invalidate()
@@ -58,6 +62,7 @@ class AdaptiveSession:
             entry=Entry();self.cache[q]=entry
             if len(self.cache)>self.cache_size:self.cache.popitem(last=False)
         self.cache.move_to_end(q)
+        self._check_credit(entry)
         credit=entry.observed_native_work*self.credit_percent//100-entry.trial_steps
         budget=min(credit,self.max_budget,entry.native_steps+1)
         waste=trial=0;trial_order=None; m=None
@@ -83,5 +88,5 @@ class AdaptiveSession:
             if entry.order is None:
                 entry.native_steps=m.steps;entry.native_rows=m.rows;entry.observed_native_work+=m.steps
         entry.visits+=1
-        assert entry.trial_steps<=entry.observed_native_work*self.credit_percent//100
+        self._check_credit(entry)
         return dict(epoch=self.epoch,query=asdict(q),rows=m.rows,execution_steps=m.steps,exploration_steps=waste,trial_steps=trial,trial_order=trial_order,selected_order=entry.order,reason=entry.reason,visits=entry.visits,credit_before=max(0,credit))
