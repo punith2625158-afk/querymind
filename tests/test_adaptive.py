@@ -48,3 +48,10 @@ def test_file_db_rejected(tmp_path):
 
 def test_paired_small():
     r=evaluate((111,),200);assert r['summary']['all']['equal']==r['summary']['all']['queries'];assert r['summary']['cold']['probes']==0;assert r['summary']['all']['exploration_steps']<=r['summary']['all']['native_steps']//4
+
+
+def test_invalid_credit_fails_before_execution(conn):
+    s=AdaptiveSession(conn); q=Query(0,0,0); s.execute(q)
+    s.cache[q].trial_steps=s.cache[q].observed_native_work+1
+    with pytest.raises(RuntimeError, match='trial credit invariant'):
+        s.execute(q)
